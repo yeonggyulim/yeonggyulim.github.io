@@ -12,7 +12,7 @@ updated: 2020-03-31 13:53:00
 
 ## 1. React(리액트)
 
-### [React란?](https://ko.wikipedia.org/wiki/%EB%A6%AC%EC%95%A1%ED%8A%B8_(%EC%9E%90%EB%B0%94%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8_%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC))
+### [React란?](https://ko.wikipedia.org/wiki/%EB%A6%AC%EC%95%A1%ED%8A%B8_%28%EC%9E%90%EB%B0%94%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8_%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC%29)
 - 사용자 인터페이스(User Interface)를 만들기 위해 사용하는 자바스크립트 라이브러리
 
 ### React는 뷰 계층
@@ -34,7 +34,7 @@ updated: 2020-03-31 13:53:00
 리액트는 여러 플랫폼에서 UI 구조를 구현하는데 사용할 수 있는 추상화 수준과 확장성을 가지고 있습니다.
 ![react_abstraction](/images/react/react_abstraction.png)
 
-## 2. [JSX란?](https://en.wikipedia.org/wiki/React_(web_framework)#JSX)
+## 2. [JSX란?](https://en.wikipedia.org/wiki/React_%28web_framework%29#JSX)
 
 ### JSX
 - Javscript XML의 줄임말로 Javscript 언어 문법의 확장판
@@ -101,4 +101,4 @@ class App extends React.Component {
 
 ## 3. 참조
 - 리액트&리액트 네이티브 통합 교과서
-- [위키피디아](https://en.wikipedia.org/wiki/React_(web_framework)#JSX)
+- [위키피디아](https://en.wikipedia.org/wiki/React_%28web_framework%29#JSX)
