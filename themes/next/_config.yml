@@ -604,7 +604,7 @@ comments:
 
 # Disqus
 disqus:
-  enable: true
+  enable: false
   shortname: https-yeonggyulim-github-io
   count: true
   #post_meta_order: 0

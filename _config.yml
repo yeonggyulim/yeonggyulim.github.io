@@ -3,9 +3,9 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: 로요그님의 블로그
-subtitle: '개발, 여행, 맛집'
-description: ''
+title: 로요그의 기록
+subtitle: '재테크, AI, 개발'
+description: '재테크와 AI, 개발을 기록하는 블로그'
 keywords:
 author: 로요그
 language: ko
