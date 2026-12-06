@@ -78,5 +78,3 @@ $ git push -u origin master
 $ hexo server
 ```
 [로컬호스트](http://localhost:4000/)로 접속하면 생성한 블로그를 로컬 환경에서 확인할 수 있습니다.
-
-다음 포스트에서는 [Travis CI](https://travis-ci.com/)를 이용하여 자동 배포하는 과정을 다루어보도록 하겠습니다.
