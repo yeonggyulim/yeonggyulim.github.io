@@ -57,5 +57,13 @@ hexo.extend.helper.register('next_url', function(path, text, options = {}) {
     }
   }
 
-  return htmlTag(tag, attrs, decodeURI(text), false);
+  // 제목에 '%'가 들어가면(예: '1% 돌파') decodeURI가 URIError로 페이지 전체 렌더링을 실패시킨다.
+  var decodedText = text;
+  try {
+    decodedText = decodeURI(text);
+  } catch (e) {
+    decodedText = text;
+  }
+
+  return htmlTag(tag, attrs, decodedText, false);
 });
