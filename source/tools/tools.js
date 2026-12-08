@@ -369,7 +369,7 @@
 
     html += '<table class="ta-table"><caption>세후 실수령액 비교</caption><thead><tr><th>구분</th><th>세율</th><th>세금</th><th>실수령</th></tr></thead><tbody>';
     html += '<tr><td>일반 배당</td><td class="num">15.4%</td><td class="num">-' + won(generalTax) + '</td><td class="num">' + won(generalNet) + '</td></tr>';
-    html += '<tr><td>' + esc(altLabel) + '</td><td class="num">' + pct(altRate * 100, 1) + '%</td><td class="num">-' + won(altTax) + '</td><td class="num">' + won(altNet) + '</td></tr>';
+    html += '<tr><td>' + esc(altLabel) + '</td><td class="num">' + pct(altRate * 100, 1) + '%</td><td class="num">' + (altTax > 0 ? '-' + won(altTax) : '0원') + '</td><td class="num">' + won(altNet) + '</td></tr>';
     html += '<tr class="ta-sum"><td>절세액</td><td class="num">-</td><td class="num">' + won(generalTax - altTax) + '</td><td class="num">+' + won(diff) + '</td></tr>';
     html += '</tbody></table>';
 
