@@ -125,6 +125,7 @@ darkmode: false
 menu:
   home: / || home
   about: /about/ || user
+  계산기: /tools/ || calculator
   tags: /tags/ || tags
   categories: /categories/ || th
   archives: /archives/ || archive
