@@ -5,7 +5,7 @@ type: page
 comments: false
 toc:
   enable: false
-description: 카드 피킹률, 주택 취득세·중개보수, 배당 세후 실수령액, 주택청약 가점, 연말정산 카드 공제까지 바로 계산해 보는 계산기 모음입니다. 2026년 12월 기준 세율·요율표를 반영했습니다.
+description: 카드 피킹률, 주택·오피스텔 취득세·중개보수, 배당 세후 실수령액, 주택청약 가점, 연말정산 카드 공제까지 바로 계산해 보는 계산기 모음입니다. 2026년 12월 기준 세율·요율표를 반영했습니다.
 ---
 
 <div class="tools-app" id="toolsApp">
@@ -44,12 +44,13 @@ description: 카드 피킹률, 주택 취득세·중개보수, 배당 세후 실
 <div class="ta-links"><p class="ta-links-title">함께 보면 좋은 글</p><ul><li><a href="/2026/12/04/finance/엔화-환율-820원대-19년-만에-최저-트래블카드-4종-수수료-비교/">트래블카드 4종 수수료 비교</a> — 환전 수수료까지 카드 비용으로 따져 보기</li><li><a href="/2026/12/05/finance/연말정산-미리보기-12월-18일-마감-2026년-달라진-공제-총정리/">2026년 연말정산 달라진 공제</a> — 카드 사용액 소득공제와 함께 보기</li></ul></div>
 </section>
 <section class="ta-panel" id="panel-tax" role="tabpanel" aria-labelledby="tab-tax">
-<h3 class="ta-h3">주택 취득세 · 중개보수 계산기</h3>
-<p class="ta-desc">매수가격과 주택 수만 넣으면 취득세·지방교육세·농어촌특별세와 법정 상한 중개보수가 한 번에 나옵니다. 매수 전에 필요한 현금을 가늠할 때 쓰세요.</p>
+<h3 class="ta-h3">취득세 · 중개보수 계산기 (주택 · 오피스텔)</h3>
+<p class="ta-desc">매수가격과 취득 대상만 넣으면 취득세·지방교육세·농어촌특별세와 법정 상한 중개보수가 한 번에 나옵니다. 주택은 주택 수·면적에 따라 1~3%(중과 8·12%), 오피스텔(업무시설)은 면적·주택 수와 무관하게 4.6%입니다. 매수 전에 필요한 현금을 가늠할 때 쓰세요.</p>
 <div class="ta-grid">
+<label class="ta-field" for="t-prop"><span class="ta-label">취득 대상</span><select class="ta-sel" id="t-prop"><option value="house">주택 (아파트·단독·다세대)</option><option value="office">오피스텔 (업무시설 · 4.6%)</option></select><span class="ta-hint" id="t-prop-hint">주택은 1~3% 세율과 면적에 따른 농어촌특별세가 적용됩니다.</span></label>
 <label class="ta-field" for="t-price"><span class="ta-label">매수가격</span><span class="ta-input-wrap"><input class="ta-in ta-money has-unit" id="t-price" type="text" inputmode="numeric" autocomplete="off" value="700,000,000"><span class="ta-unit">원</span></span></label>
-<label class="ta-field" for="t-kind"><span class="ta-label">취득 후 주택 수 · 지역</span><select class="ta-sel" id="t-kind"><option value="one">1주택 (무주택 → 1주택, 1~3%)</option><option value="adj2">조정대상지역 2주택 (8%)</option><option value="non2">비조정대상지역 2주택 (1~3%)</option><option value="adj3">조정대상지역 3주택 (12%)</option><option value="non3">비조정대상지역 3주택 (8%)</option><option value="multi4">4주택 이상 (12%)</option></select></label>
-<label class="ta-field" for="t-area"><span class="ta-label">전용면적</span><select class="ta-sel" id="t-area"><option value="under">85㎡ 이하 (국민주택규모)</option><option value="over">85㎡ 초과</option></select></label>
+<label class="ta-field" id="t-kind-wrap" for="t-kind"><span class="ta-label">취득 후 주택 수 · 지역</span><select class="ta-sel" id="t-kind"><option value="one">1주택 (무주택 → 1주택, 1~3%)</option><option value="adj2">조정대상지역 2주택 (8%)</option><option value="non2">비조정대상지역 2주택 (1~3%)</option><option value="adj3">조정대상지역 3주택 (12%)</option><option value="non3">비조정대상지역 3주택 (8%)</option><option value="multi4">4주택 이상 (12%)</option></select></label>
+<label class="ta-field" id="t-area-wrap" for="t-area"><span class="ta-label">전용면적</span><select class="ta-sel" id="t-area"><option value="under">85㎡ 이하 (국민주택규모)</option><option value="over">85㎡ 초과</option></select></label>
 <div class="ta-field" id="t-temp2-wrap"><span class="ta-label">일시적 2주택</span><label class="ta-check" for="t-temp2"><input type="checkbox" id="t-temp2"><span>종전 주택을 기한 안에 처분할 예정 (조정대상지역 2주택에만 적용)</span></label></div>
 </div>
 <div class="ta-presets" aria-label="매수가격 예시">

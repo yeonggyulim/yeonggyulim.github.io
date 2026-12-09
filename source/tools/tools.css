@@ -364,6 +364,17 @@
   cursor: pointer;
 }
 
+.ta-field.is-dim {
+  opacity: .45;
+}
+
+.ta-field.is-dim .ta-sel,
+.ta-sel:disabled {
+  background-color: var(--card);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
 .ta-check.is-dim {
   opacity: .45;
 }
@@ -678,6 +689,21 @@
   color: var(--muted);
   font-size: 13px;
   line-height: 1.6;
+}
+
+.ta-basis {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border-left: 3px solid var(--acc);
+  border-radius: 0 8px 8px 0;
+  background: var(--acc-soft);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.ta-basis b {
+  color: var(--acc-dark);
 }
 
 .ta-note b {

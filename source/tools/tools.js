@@ -178,15 +178,36 @@
   cardRender();
 
   /* =========================================================
-     2) 주택 취득세 · 중개보수
+     2) 취득세 · 중개보수 (주택 / 오피스텔)
      ========================================================= */
   var tPrice = $('#t-price');
+  var tProp = $('#t-prop');
+  var tPropHint = $('#t-prop-hint');
   var tKind = $('#t-kind');
+  var tKindWrap = $('#t-kind-wrap');
   var tArea = $('#t-area');
+  var tAreaWrap = $('#t-area-wrap');
   var tTemp2 = $('#t-temp2');
   var tTemp2Wrap = $('#t-temp2-wrap');
   var tOut = $('#t-out');
   var tNote = $('#t-note');
+
+  /* 오피스텔(업무시설)은 면적·주택 수와 무관하게 4.6%:
+     취득세 4%(지방세법 §11①7나목) + 지방교육세 0.4%((4%-2%)×20%) + 농어촌특별세 0.2% */
+  var OFFICE = { rate: 0.04, edu: 0.004, farm: 0.002 };
+
+  /* 주택 전용 입력(주택 수·지역, 전용면적, 일시적 2주택)은 오피스텔 모드에서 끕니다. */
+  function syncPropFields(isOffice) {
+    [tKind, tArea, tTemp2].forEach(function (el) { if (el) el.disabled = isOffice; });
+    if (tKindWrap) tKindWrap.classList.toggle('is-dim', isOffice);
+    if (tAreaWrap) tAreaWrap.classList.toggle('is-dim', isOffice);
+    if (tTemp2Wrap) tTemp2Wrap.classList.toggle('is-dim', isOffice || tKind.value !== 'adj2');
+    if (tPropHint) {
+      tPropHint.textContent = isOffice
+        ? '업무시설이라 면적·주택 수와 관계없이 4.6%입니다.'
+        : '주택은 1~3% 세율과 면적에 따른 농어촌특별세가 적용됩니다.';
+    }
+  }
 
   /* 1~3% 기본세율 (지방세법 §11①8) */
   function baseRate(p) {
@@ -209,13 +230,25 @@
     return { r: 0.007, cap: 0, label: '15억원 이상' };
   }
 
+  /* 세율 근거 문구 */
+  function taxBasis(isOffice, group, rate) {
+    if (isOffice) {
+      return '취득세 4% — 지방세법 제11조 제1항 제7호 나목 · 지방교육세 0.4% — 같은 법 제151조((4% − 2%) × 20%) · 농어촌특별세 0.2% — 농어촌특별세법 제5조';
+    }
+    if (group === 'heavy') {
+      return '취득세 ' + pct(rate * 100, 0) + '% — 지방세법 제13조의2(다주택 중과) · 지방교육세 0.4% — 같은 법 제151조 · 농어촌특별세 — 농어촌특별세법 제5조';
+    }
+    return '취득세 1~3% — 지방세법 제11조 제1항 제8호(주택 유상거래) · 지방교육세 — 같은 법 제151조 · 농어촌특별세 — 농어촌특별세법 제4조·제5조';
+  }
+
   function taxRender() {
     var p = numFrom(tPrice);
+    var isOffice = !!tProp && tProp.value === 'office';
     var kind = tKind.value;
     var over85 = tArea.value === 'over';
-    var temp2 = tTemp2.checked && kind === 'adj2';
+    var temp2 = !isOffice && tTemp2.checked && kind === 'adj2';
 
-    if (tTemp2Wrap) tTemp2Wrap.classList.toggle('is-dim', kind !== 'adj2');
+    syncPropFields(isOffice);
 
     if (p <= 0) {
       tOut.innerHTML = '<p class="ta-err">매수가격을 입력하면 세금과 중개보수가 바로 계산됩니다.</p>';
@@ -224,7 +257,9 @@
     }
 
     var rate, group, kindText;
-    if (kind === 'adj2') {
+    if (isOffice) {
+      rate = OFFICE.rate; group = 'office'; kindText = '오피스텔(업무시설) 4.6%';
+    } else if (kind === 'adj2') {
       if (temp2) { rate = baseRate(p); group = 'general'; kindText = '조정대상지역 2주택 · 일시적 2주택(1~3%)'; }
       else { rate = 0.08; group = 'heavy'; kindText = '조정대상지역 2주택 중과 8%'; }
     } else if (kind === 'non2') {
@@ -239,12 +274,18 @@
       rate = baseRate(p); group = 'general'; kindText = '1주택(무주택 → 1주택) 1~3%';
     }
 
-    var edu = group === 'general' ? rate * 0.1 : 0.004;
-    var farm = 0;
-    if (over85) {
-      if (group === 'general') farm = 0.002;
-      else if (Math.abs(rate - 0.08) < 1e-9) farm = 0.006;
-      else farm = 0.01;
+    var edu, farm;
+    if (group === 'office') {
+      edu = OFFICE.edu;
+      farm = OFFICE.farm;   /* 오피스텔은 85㎡ 이하여도 농어촌특별세 0.2% */
+    } else {
+      edu = group === 'general' ? rate * 0.1 : 0.004;
+      farm = 0;
+      if (over85) {
+        if (group === 'general') farm = 0.002;
+        else if (Math.abs(rate - 0.08) < 1e-9) farm = 0.006;
+        else farm = 0.01;
+      }
     }
 
     var acqTax = p * rate;
@@ -253,7 +294,10 @@
     var acqTotal = acqTax + eduTax + farmTax;
     var acqPct = (acqTotal / p) * 100;
 
-    var br = brokerRate(p);
+    /* 중개보수: 오피스텔은 별표2(전용 85㎡ 이하 매매·교환 0.5% 상한, 한도액 없음) */
+    var br = group === 'office'
+      ? { r: 0.005, cap: 0, label: '오피스텔 · 전용 85㎡ 이하' }
+      : brokerRate(p);
     var brFee = Math.min(p * br.r, br.cap > 0 ? br.cap : Infinity);
     var brVat = brFee * 0.1;
     var brTotal = brFee + brVat;
@@ -263,7 +307,7 @@
     html += '<div class="ta-res-head"><span class="ta-res-label">취득 관련 세금 합계</span>';
     html += '<span class="ta-badge plain">' + esc(kindText) + '</span></div>';
     html += '<span class="ta-big is-acc">' + won(acqTotal) + '</span>';
-    html += '<p class="ta-sub">매수가격 ' + won(p) + ' · 전용면적 85㎡ ' + (over85 ? '초과' : '이하') + ' · 총 부담률 ' + pct(acqPct, 2) + '%</p>';
+    html += '<p class="ta-sub">매수가격 ' + won(p) + ' · ' + (group === 'office' ? '면적·주택 수 무관' : '전용면적 85㎡ ' + (over85 ? '초과' : '이하')) + ' · 총 부담률 ' + pct(acqPct, 2) + '%</p>';
 
     html += '<table class="ta-table"><caption>취득세 계산 내역</caption><thead><tr><th>항목</th><th>세율</th><th>금액</th></tr></thead><tbody>';
     html += '<tr><td>취득세</td><td class="num">' + pct(rate * 100, 2) + '%</td><td class="num">' + won(acqTax) + '</td></tr>';
@@ -271,6 +315,8 @@
     html += '<tr><td>농어촌특별세</td><td class="num">' + (farm > 0 ? pct(farm * 100, 2) + '%' : '해당 없음') + '</td><td class="num">' + won(farmTax) + '</td></tr>';
     html += '<tr class="ta-sum"><td>합계</td><td class="num">' + pct(acqPct, 2) + '%</td><td class="num">' + won(acqTotal) + '</td></tr>';
     html += '</tbody></table>';
+
+    html += '<p class="ta-basis"><b>세율 근거</b> · ' + esc(taxBasis(isOffice, group, rate)) + '</p>';
 
     html += '<table class="ta-table"><caption>법정 상한 중개보수 (' + esc(br.label) + ' 구간, 요율 ' + pct(br.r * 100, 1) + '%)</caption><tbody>';
     html += '<tr><td>중개보수 상한</td><td class="num">' + won(brFee) + '</td></tr>';
@@ -291,26 +337,34 @@
     tOut.innerHTML = html;
 
     var notes = [];
-    if (group === 'heavy') {
-      notes.push('<b>다주택 중과</b>가 적용되었습니다. 취득 후 1세대 주택 수와 조정대상지역 지정 여부로 세율이 달라지고, 중과 시 지방교육세는 0.4%, 농어촌특별세는 85㎡ 초과일 때 0.6~1.0%로 고정됩니다.');
-    }
-    if (kind === 'adj2' && !temp2) {
-      notes.push('이사·학업·취업 때문에 일시적으로 2주택이 되는 경우, 기한 안에 종전 주택을 처분하면 1~3%가 적용됩니다. 위 <b>일시적 2주택</b>에 체크해 비교해 보세요.');
-    }
-    if (p > 600000000 && p <= 900000000 && group === 'general') {
-      notes.push('6억 초과~9억 이하 구간은 <b>(매수가격 × 2/3억원 − 3)%</b>로 세율이 올라갑니다. 세율은 소수점 다섯째 자리에서 반올림해 넷째 자리까지 적용합니다.');
-    }
-    if (over85) {
-      notes.push('전용면적 85㎡ 초과 주택은 농어촌특별세가 붙습니다. 85㎡ 이하 국민주택규모는 비과세입니다.');
+    if (group === 'office') {
+      notes.push('<b>오피스텔(업무시설)</b>은 건축물대장 용도가 주택이 아니어서 주택 세율(1~3%)이 아닌 일반 건축물 표준세율 4%가 적용됩니다. 여기에 지방교육세 0.4%와 농어촌특별세 0.2%를 더해 4.6%입니다.');
+      notes.push('농어촌특별세 비과세(전용 85㎡ 이하)는 <b>주택에만</b> 해당됩니다. 전용면적이 좁아도 오피스텔은 0.2%가 붙습니다.');
+      notes.push('<b>다주택 중과(8%·12%)는 주택</b>을 살 때만 적용됩니다. 오피스텔 자체는 몇 채를 보유해도 4.6%입니다. 다만 재산세가 주택분으로 과세되는 주거용 오피스텔은 나중에 주택을 살 때 주택 수에 가산됩니다.');
+      notes.push('중개보수는 전용 85㎡ 이하 오피스텔 매매 상한요율 0.5%로 계산했습니다. 전용 85㎡ 초과이거나 입식부엌·전용 욕실을 갖추지 못하면 거래금액의 0.9% 이내에서 협의합니다.');
+      notes.push('지방자치단체 조례로 취득세와 지방교육세를 50% 범위에서 조정할 수 있어 실제 고지액은 조금 달라질 수 있습니다. 위택스나 관할 구청에서 확인하세요.');
     } else {
-      notes.push('전용면적 85㎡ 이하 주택은 농어촌특별세가 비과세입니다(국민주택규모).');
+      if (group === 'heavy') {
+        notes.push('<b>다주택 중과</b>가 적용되었습니다. 취득 후 1세대 주택 수와 조정대상지역 지정 여부로 세율이 달라지고, 중과 시 지방교육세는 0.4%, 농어촌특별세는 85㎡ 초과일 때 0.6~1.0%로 고정됩니다.');
+      }
+      if (kind === 'adj2' && !temp2) {
+        notes.push('이사·학업·취업 때문에 일시적으로 2주택이 되는 경우, 기한 안에 종전 주택을 처분하면 1~3%가 적용됩니다. 위 <b>일시적 2주택</b>에 체크해 비교해 보세요.');
+      }
+      if (p > 600000000 && p <= 900000000 && group === 'general') {
+        notes.push('6억 초과~9억 이하 구간은 <b>(매수가격 × 2/3억원 − 3)%</b>로 세율이 올라갑니다. 세율은 소수점 다섯째 자리에서 반올림해 넷째 자리까지 적용합니다.');
+      }
+      if (over85) {
+        notes.push('전용면적 85㎡ 초과 주택은 농어촌특별세가 붙습니다. 85㎡ 이하 국민주택규모는 비과세입니다.');
+      } else {
+        notes.push('전용면적 85㎡ 이하 주택은 농어촌특별세가 비과세입니다(국민주택규모).');
+      }
+      notes.push('생애최초 감면(최대 200만원, 소형주택 300만원)·법인·증여·상속은 반영하지 않았습니다. 실제 고지액은 위택스나 관할 구청에서 확인하세요.');
     }
-    notes.push('생애최초 감면(최대 200만원, 소형주택 300만원)·법인·증여·상속은 반영하지 않았습니다. 실제 고지액은 위택스나 관할 구청에서 확인하세요.');
     tNote.innerHTML = notes.join('<br>');
   }
 
   [tPrice].forEach(function (el) { if (el) el.addEventListener('input', taxRender); });
-  [tKind, tArea].forEach(function (el) { if (el) el.addEventListener('change', taxRender); });
+  [tProp, tKind, tArea].forEach(function (el) { if (el) el.addEventListener('change', taxRender); });
   if (tTemp2) tTemp2.addEventListener('change', taxRender);
   taxRender();
 
