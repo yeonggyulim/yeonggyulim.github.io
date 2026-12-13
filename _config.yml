@@ -113,8 +113,8 @@ feed:
 ## Docs: https://www.npmjs.com/package/hexo-generator-seo-friendly-sitemap
 sitemap:
   path: sitemap.xml
-  tag: true
-  category: true
+  tag: false
+  category: false
 
 # robotstxt
 ## Docs: https://github.com/leecrossley/hexo-generator-robotstxt
