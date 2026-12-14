@@ -180,7 +180,6 @@
 
 /* --- Leaflet 조정 --- */
 .place-map .leaflet-container {
-  height: 100%;
   background: #eef1f4;
   font-family: inherit;
   z-index: 0;
