@@ -1,0 +1,248 @@
+/* ============================================================
+   place-map : 네이버 지도 장소 카드 스타일 (공용)
+   ------------------------------------------------------------
+   사용법 (아무 글 본문에 붙여넣기):
+
+   <div class="place-map" data-lat="37.1579091" data-lng="128.046004"
+        data-zoom="16" data-name="썬데이브리즈 제천점"
+        data-link="https://naver.me/FG7LZo3Z">
+     <div class="place-map__canvas js-place-map" role="img" aria-label="... 위치 지도"></div>
+     <div class="place-map__body"> ...카드 내용... </div>
+   </div>
+
+   - 타일·마커·확대축소는 /js/place-map.js 가 붙여 준다.
+   - 지도 타일은 OpenStreetMap(FOSSGIS) 무료 타일이라 별도 키가 필요 없다.
+   ============================================================ */
+
+.place-map {
+  max-width: 560px;
+  margin: 22px auto 26px;
+  background: #fff;
+  border: 1px solid #e5e8eb;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(17, 24, 39, 0.07);
+  overflow: hidden;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.place-map__canvas {
+  position: relative;
+  height: 230px;
+  background: #eef1f4 url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M0 0h28v28H0z' fill='%23eef1f4'/%3E%3Cpath d='M0 28L28 0' stroke='%23e3e7eb' stroke-width='1'/%3E%3C/svg%3E");
+  cursor: pointer;
+  z-index: 0;
+}
+
+.place-map__canvas::after {
+  content: "네이버 지도에서 보기 ↗";
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 500;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #4e5968;
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.place-map__canvas:hover::after { opacity: 1; }
+
+.place-map__body {
+  padding: 15px 17px 16px;
+  border-top: 1px solid #f2f4f6;
+}
+
+.place-map__title {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.place-map__name {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #191f28;
+  letter-spacing: -0.3px;
+  line-height: 1.35;
+}
+
+.place-map__cat {
+  font-size: 12px;
+  font-weight: 500;
+  color: #8b95a1;
+}
+
+.place-map__meta {
+  margin: 9px 0 0;
+  padding: 0;
+}
+
+.place-map__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 5px;
+  font-size: 13px;
+  color: #4e5968;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.place-map__row:first-child { margin-top: 0; }
+
+.place-map__row svg {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin-top: 2.5px;
+  color: #8b95a1;
+}
+
+.place-map__row strong {
+  font-weight: 600;
+  color: #333d4b;
+}
+
+.place-map .place-map__row a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 0;
+}
+.place-map .place-map__row a:hover { color: #03c75a; }
+
+.place-map__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.place-map .place-map__btn {
+  flex: 1 1 0;
+  display: block;
+  padding: 9px 6px;
+  border-radius: 8px;
+  border: 0;
+  border-bottom: 0;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.2;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.place-map .place-map__btn--primary {
+  background: #03c75a;
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(3, 199, 90, 0.3);
+}
+.place-map .place-map__btn--primary:hover,
+.place-map .place-map__btn--primary:focus {
+  background: #02b351;
+  color: #fff;
+}
+
+.place-map .place-map__btn--ghost {
+  background: #eafaf0;
+  color: #03a34b;
+}
+.place-map .place-map__btn--ghost:hover,
+.place-map .place-map__btn--ghost:focus {
+  background: #d9f5e5;
+  color: #02843d;
+}
+
+/* 지도를 못 불러왔을 때 */
+.place-map__canvas--error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+}
+.place-map__canvas--error::after { display: none; }
+.place-map .place-map__error-link {
+  color: #03c75a;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+/* --- Leaflet 조정 --- */
+.place-map .leaflet-container {
+  height: 100%;
+  background: #eef1f4;
+  font-family: inherit;
+  z-index: 0;
+}
+.place-map .leaflet-control-attribution {
+  font-size: 9px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #8b95a1;
+}
+.place-map .leaflet-control-attribution a { color: #8b95a1; text-decoration: none; border-bottom: 0; }
+.place-map .leaflet-control-zoom a {
+  color: #333d4b;
+  border-bottom: 0;
+}
+
+/* --- 마커: 초록 말풍선 + 점 --- */
+.pm-marker { pointer-events: none; }
+.pm-marker .pm-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: #03c75a;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+  box-shadow: 0 3px 9px rgba(3, 128, 62, 0.36);
+}
+.pm-marker .pm-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #03c75a;
+}
+.pm-marker .pm-dot {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #03c75a;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.32);
+}
+
+@media (max-width: 767px) {
+  .place-map { margin: 18px auto 22px; border-radius: 12px; }
+  .place-map__canvas { height: 190px; }
+  .place-map__body { padding: 13px 14px 14px; }
+  .place-map__name { font-size: 15.5px; }
+  .place-map__row { font-size: 12.5px; }
+  .pm-marker .pm-bubble { font-size: 12px; padding: 6px 11px; }
+}

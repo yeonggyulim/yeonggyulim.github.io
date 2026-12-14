@@ -11,6 +11,7 @@
   {%- if is_post() or (is_home() and page.current === 1) or page.type === 'about' or page.path === 'tools/index.html' %}
   {% include '_custom/google_adsense.ejs' %}
   {%- endif %}
+  {% include '_custom/place_map.ejs' %}
   {%- if is_archive() or is_category() or is_tag() or page.type === 'categories' or page.type === 'tags' %}
   <meta name="robots" content="noindex, follow">
   {%- endif %}
