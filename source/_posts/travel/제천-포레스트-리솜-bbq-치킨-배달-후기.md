@@ -319,6 +319,10 @@ date: 2026-12-13 21:50:00
       <td style="border:1px solid #d9d9d9; padding:8px; text-align:center;">위치</td>
       <td style="border:1px solid #d9d9d9; padding:8px; text-align:center;">충북 제천시 백운면 금봉로 365 포레스트 리솜</td>
     </tr>
+    <tr>
+      <td style="border:1px solid #d9d9d9; padding:8px; text-align:center;">지도</td>
+      <td style="border:1px solid #d9d9d9; padding:8px; text-align:center;"><a href="https://place.map.kakao.com/10509859" target="_blank" rel="noopener">카카오맵 '포레스트 리솜'</a> · <a href="https://maps.google.com/?cid=165667884123968036" target="_blank" rel="noopener">구글맵 '포레스트 리솜'</a></td>
+    </tr>
   </tbody>
 </table>
 
@@ -349,6 +353,8 @@ date: 2026-12-13 21:50:00
 · 가격을 아끼고 싶을 때 — 배달비 3,000원이 따로 붙습니다
 
 · 기름진 치킨이 부담스러울 때 — 리조트 룸서비스 쪽 식사 메뉴가 더 나을 수 있습니다
+
+같은 1박에 마루길 입구 쪽 [별똥카페](/2026/12/14/travel/제천-포레스트-리솜-별똥카페-방문-후기/)에도 올랐습니다. 숲뷰 통창과 중앙 화로가 있는 곳이라, 방에서 저녁을 해결한 다음 날 입가심으로는 잘 맞았어요.
 
 ## 마무리
 
