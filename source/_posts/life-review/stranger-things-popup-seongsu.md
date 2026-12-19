@@ -21,6 +21,7 @@ date: 2026-12-19 22:56:00
 
 운영 기간: 2026년 12월 4일(금) ~ 2027년 2월 1일(월)  
 운영 시간: 매일 11:00~21:00  
+2층 입장 마감은 20:30으로 안내된 곳도 있지만, FAVY 공식 공지에는 20:00으로 나와 있어요. 늦게 방문한다면 20:00 전에 도착하는 걸 추천해요.  
 장소: 렉트 커먼즈 성수 (서울 성동구 연무장5길 9-29)
 
 [네이버 지도에서 위치 보기](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A55%EA%B8%B8%209-29) · [FAVY 공식 안내·사전예약](https://ko.myfavy.co.kr/popups/6afa63a92f1cf3d90a8f30f5)
@@ -35,7 +36,15 @@ date: 2026-12-19 22:56:00
 
 ![주사위와 책이 놓인 마이크네 지하실 테마 미션 공간](/images/life-review/stranger-things-popup/mission-room.jpg)
 
+![알파벳과 전구를 재현한 바이어스 집 거실](/images/life-review/stranger-things-popup/byers-living-room.jpg)
+
+![기타와 LP로 꾸민 헬파이어 클럽 미션 공간](/images/life-review/stranger-things-popup/hellfire-club.jpg)
+
+![윌 바이어스 실종 전단 소품](/images/life-review/stranger-things-popup/will-poster.jpg)
+
 공식 안내에는 포토·스탬프 스팟이 6곳이고, 스탬프를 4개 이상 모으면 마지막 레인보우 룸에서 팝업 한정 포토카드를 받을 수 있다고 나와 있어요. 1층에는 시즌 3에 나오는 스쿱스 아호이 카페가 있고, 2층에는 공식 굿즈도 있어요.
+
+![미션 4개 이상 성공 시 받을 수 있는 랜덤 포토카드 안내](/images/life-review/stranger-things-popup/photo-card.jpg)
 
 ![붉은 벽돌 앞에 설치된 데모고르곤 조형물](/images/life-review/stranger-things-popup/demogorgon.jpg)
 
