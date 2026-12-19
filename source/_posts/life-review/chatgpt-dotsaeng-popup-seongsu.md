@@ -19,9 +19,11 @@ date: 2026-12-19 20:55:00
 
 12월 19일 토요일, 성수 쎈느에서 열린 **ChatGPT 팝업 ‘닷생본부’**에 다녀왔어요. 박희선 님의 닷생토크를 듣고, 2층에서 올해 못 지킨 결심을 반품하고, 돌아와서는 닷츠를 쓰기 시작했습니다.
 
-![성수 쎈느 닷생본부 팝업 외관](/images/life-review/dotsaeng-popup/popup-exterior.jpg)
+![닷생본부 간판과 분홍 닷 캐릭터가 보이는 성수 팝업 전경](/images/life-review/dotsaeng-popup/popup-front.jpg)
 
 <!-- more -->
+
+![성수 쎈느 닷생본부 팝업 입구](/images/life-review/dotsaeng-popup/popup-exterior.jpg)
 
 팝업에서 제공받은 ChatGPT Plus 무료 이용권을 사용한 개인 방문 후기입니다.
 
@@ -42,6 +44,12 @@ date: 2026-12-19 20:55:00
 ## 3. Plus 한 달 이용권을 받아 닷츠를 써봤다
 
 현장에서 받은 건 **ChatGPT Plus 1개월 무료 이용권**이었어요. 닷츠(dots)는 이용권의 이름이 아니라, 그 혜택으로 써보기 시작한 AI 도우미입니다. 평소 ChatGPT에는 그때그때 궁금한 걸 물어봤다면, 닷츠에는 매일 직접 확인하던 정보를 대신 살펴보고 새로 확인된 게 있을 때 알려 달라고 부탁해 봤어요. 한 번 답을 받는 것과, 내가 다시 묻지 않아도 다음 확인을 맡겨둘 수 있다는 건 다르더라고요.
+
+## 4. 현장에서 본 캡슐 머신과 굿즈
+
+![투명 캡슐이 가득 든 대형 뽑기 머신](/images/life-review/dotsaeng-popup/capsule-machine.jpg)
+
+![상자에 담긴 파란 닷 캐릭터 굿즈](/images/life-review/dotsaeng-popup/blue-dot-goods.jpg)
 
 올해 결심 하나를 반품하고 왔으니, 새해에는 목표를 더 크게 잡기보다 이미 있는 일상에 들어갈 만큼 작게 시작해 보려고요. 내년엔 잘 살아보자!
 
