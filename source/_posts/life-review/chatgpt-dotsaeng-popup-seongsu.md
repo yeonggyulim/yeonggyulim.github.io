@@ -13,7 +13,6 @@ tags:
   - 솔로지옥시즌5
   - 닷생토크
   - ChatGPT Plus
-permalink: 2026/12/19/chatgpt-dotsaeng-popup-seongsu/
 date: 2026-12-19 20:55:00
 ---
 

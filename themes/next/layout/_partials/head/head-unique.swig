@@ -1,4 +1,8 @@
-{{ open_graph() }}
+{%- if has_page_image(page) %}
+  {{ open_graph({ twitter_card: 'summary_large_image' }) }}
+{%- else %}
+  {{ open_graph() }}
+{%- endif %}
 
 {{ canonical() }}
 

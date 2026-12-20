@@ -808,9 +808,24 @@
   .ta-tab {
     flex-direction: row;
     gap: 5px;
+    min-height: 46px;
     padding: 9px 4px;
     font-size: 13.5px;
     white-space: nowrap;
+  }
+
+  .ta-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+
+  .ta-check input {
+    width: 22px;
+    height: 22px;
   }
 
   .ta-tab:last-child:nth-child(odd) {

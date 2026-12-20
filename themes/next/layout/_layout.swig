@@ -12,7 +12,9 @@
   {% include '_custom/google_adsense.ejs' %}
   {%- endif %}
   {% include '_custom/place_map.ejs' %}
-  {%- if is_archive() or is_category() or is_tag() or page.type === 'categories' or page.type === 'tags' %}
+  {% include '_custom/enhance.ejs' %}
+  {% include '_custom/structured_data.swig' %}
+  {%- if is_archive() or is_category() or is_tag() or page.type === 'categories' or page.type === 'tags' or page.path === '404.html' or page.path === '404/' %}
   <meta name="robots" content="noindex, follow">
   {%- endif %}
 </head>
