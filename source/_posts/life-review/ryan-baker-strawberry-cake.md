@@ -31,6 +31,12 @@ date: 2026-12-21 17:14:00
 
 ![빨간 LION 상자에 포장한 딸기케이크](/images/life-review/ryan-baker-strawberry-cake/takeout.png)
 
+## 퇴사 축하로 나눠 먹은 딸기케이크
+
+퇴사를 축하하려고 산 케이크라 초를 켜고 같이 나눠 먹었어요. 케이크가 부드럽고 딸기도 넉넉해서 맛있었어요.
+
+![분홍색 초를 켠 라이언베이커 딸기케이크](/images/life-review/ryan-baker-strawberry-cake/celebration-cake.png)
+
 ## 위치와 영업시간
 
 - **라이언베이커 제과점:** 서울 은평구 통일로 767 B123호, 대조동우체국 맞은편
