@@ -8,13 +8,13 @@
   {{ partial('_third-party/analytics/index.swig', {}, {cache: theme.cache.enable}) }}
   {{ partial('_scripts/noscript.swig', {}, {cache: theme.cache.enable}) }}
   
-  {%- if is_post() or (is_home() and page.current === 1) or page.type === 'about' or page.path === 'tools/index.html' %}
+  {%- if (is_post() and page.adsense !== false and not page.noindex) or (is_home() and page.current === 1) or page.path === 'tools/index.html' %}
   {% include '_custom/google_adsense.ejs' %}
   {%- endif %}
   {% include '_custom/place_map.ejs' %}
   {% include '_custom/enhance.ejs' %}
   {% include '_custom/structured_data.swig' %}
-  {%- if is_archive() or is_category() or is_tag() or page.type === 'categories' or page.type === 'tags' or page.path === '404.html' or page.path === '404/' %}
+  {%- if page.noindex or is_archive() or is_category() or is_tag() or page.type === 'categories' or page.type === 'tags' or page.path === '404.html' or page.path === '404/' %}
   <meta name="robots" content="noindex, follow">
   {%- endif %}
 </head>

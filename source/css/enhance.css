@@ -279,3 +279,21 @@
     padding: 8px 13px;
   }
 }
+
+/* 푸터 신뢰·정책 링크 */
+.footer-links {
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.footer-links a {
+  color: inherit;
+  border-bottom: 0;
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  text-decoration: underline;
+}

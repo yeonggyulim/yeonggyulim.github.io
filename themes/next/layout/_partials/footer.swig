@@ -10,6 +10,16 @@
   </div>
 {%- endif %}
 
+<div class="footer-links">
+  <a href="/about/">블로그 소개</a>
+  <span class="post-meta-divider">·</span>
+  <a href="/privacy/">개인정보처리방침</a>
+  <span class="post-meta-divider">·</span>
+  <a href="/tools/">재테크 계산기</a>
+  <span class="post-meta-divider">·</span>
+  <a href="/about/#연락">문의</a>
+</div>
+
 <div class="copyright">
   {% set copyright_year = date(null, 'YYYY') %}
   &copy; {% if theme.footer.since and theme.footer.since != copyright_year %}{{ theme.footer.since }} – {% endif %}
